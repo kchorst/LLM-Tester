@@ -4,6 +4,8 @@ LLM Tester scans common local LLM endpoints, shows a detected model/server, lets
 
 Project source is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
 
+![LLM Tester popup showing no local LLM found](images/llm-tester-popup.png)
+
 ## Core behavior
 
 - Opens in scanning state.
