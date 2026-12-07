@@ -6,9 +6,9 @@
 
 > **Source snapshot limitation:** This repository currently lacks the popup and icon files referenced by its manifest, so the checked-in snapshot alone is not a complete loadable extension.
 
-LLM Tester scans common local LLM endpoints, shows a detected model/server, lets the user run a prompt only after choosing **Run test prompt**, and shares only safe run metrics with Sentinel+.
+The intended workflow discovers local LLM endpoints and runs a test prompt only after the user selects **Run test prompt**. The checked-in bridge defines a restricted metrics payload for Sentinel+.
 
-Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). You are free to share and adapt these materials for any purpose, including commercial use, as long as you give appropriate credit, provide a link to the license, and indicate if changes were made. License details: https://creativecommons.org/licenses/by/4.0/
+Project source is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
 
 ## Core behavior
 
@@ -46,11 +46,7 @@ Safe payload fields:
 
 The bridge does **not** send raw prompt text, raw response text, user documents, files, secrets, or local paths.
 
-## Files
+## Files in this snapshot
 
-- `manifest.json`
-- `background.js`
-- `js/apiClient.js`
-- `popup/popup.html`
-- `popup/popup.js`
-- `TEST_NOTES.md`
+- [manifest.json](manifest.json)
+- [background.js](background.js)
