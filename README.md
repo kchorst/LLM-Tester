@@ -1,12 +1,6 @@
-# LLM Tester v2.1.0 beta
+# LLM Tester v2.1.1
 
-- **Problem:** Local model endpoints and their response metrics can be difficult to discover and compare.
-- **Architecture:** A Manifest V3 extension is designed to scan local endpoints and pass sanitized run metrics to Sentinel+.
-- **Verified scope:** The [background bridge](background.js) defines 2 timing and throughput fields: TTFT and TPS; their values depend on a successful run.
-
-> **Source snapshot limitation:** This repository currently lacks the popup and icon files referenced by its manifest, so the checked-in snapshot alone is not a complete loadable extension.
-
-The intended workflow discovers local LLM endpoints and runs a test prompt only after the user selects **Run test prompt**. The checked-in bridge defines a restricted metrics payload for Sentinel+.
+LLM Tester scans common local LLM endpoints, shows a detected model/server, lets the user run a prompt only after choosing **Run test prompt**, and shares only safe run metrics with Sentinel+.
 
 Project source is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
 
@@ -44,9 +38,19 @@ Safe payload fields:
 - success/failure status
 - sanitized error on failure
 
+Sentinel+ is considered to have received an event only if it replies `{ ok: true }`. Any other outcome (no reply, `ok: false`, or a runtime error) is reported as not bridged and recorded as a sanitized `lastBridgeError`; the run itself still succeeds.
+
+The optional Parametizer metrics push is acknowledged only when the HTTP response is successful and its JSON body is `{ ok: true }`. Empty model responses are recorded as failed runs rather than successes.
+
 The bridge does **not** send raw prompt text, raw response text, user documents, files, secrets, or local paths.
 
-## Files in this snapshot
+## Files
 
-- [manifest.json](manifest.json)
-- [background.js](background.js)
+- `manifest.json`
+- `LICENSE.md`
+- `background.js`
+- `icons/`
+- `js/apiClient.js`
+- `popup/popup.html`
+- `popup/popup.js`
+- `TEST_NOTES.md`

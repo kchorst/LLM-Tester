@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LLM Tester",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Local LLM endpoint scanner and prompt tester with safe TPS/TTFT telemetry.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAptEm5WrVe0M9WwuFUqiyfSKCgzeX/09smXsX77CGc6ESzzLqWoOW5D+9fWr6iEXlwUYjcWeQ5T+6WboEhjIiWPsDSM5Nyz0a/4BFSA+wAwEK+gO4eYiP5baTVfH5NTeulg5cJdBjeNDr0SdQwi0RfCDOAAuJTJgiSTw6MSxYQakhNOuul4+IIcwVsJR8yLtwioExt7vhIAIBgyq0QJRkyufwuGfcq/APQqrUo9Jng5wCIPwW97xO/fBwwiIv0qKe2Z8mOUnxAUDuFzgwYblz+E7i38lOWOEveIpOnB/6iuR+dcvkBc6uXiZOQirnd+ghtT9QqeZveJoj+xlMvpTbPwIDAQAB",
   "permissions": [

@@ -1,5 +1,5 @@
 const SENTINEL_ID = 'iifaaepbhbndbgjegphijdhebeiaoiai';
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 const PRODUCT = 'LLM Tester';
 const RUN_EVENT = 'LLM_TESTER_RUN_COMPLETE';
 
@@ -113,7 +113,12 @@ function sendMetricsToSentinel(metrics, done) {
         done(false);
         return;
       }
-      done(!!response || true);
+      if (response?.ok === true) {
+        done(true);
+        return;
+      }
+      chrome.storage.local.set({ lastBridgeError: 'Sentinel+ did not acknowledge the event' });
+      done(false);
     });
   } catch (error) {
     chrome.storage.local.set({ lastBridgeError: sanitizeError(error?.message || String(error)) });
@@ -134,7 +139,7 @@ function pingSentinel(sendResponse) {
 
 function sanitizeRunMetrics(raw = {}) {
   const timestamp = safeNumber(raw.timestamp, Date.now());
-  const status = raw.status === 'failure' ? 'failure' : 'success';
+  const status = raw.status === 'success' ? 'success' : 'failure';
   const baseUrl = safeString(raw.baseUrl || raw.endpointUrl || '');
   const host = safeString(raw.endpointHost || hostFromUrl(baseUrl));
   const label = safeString(raw.endpointLabel || host || raw.provider || 'local endpoint');

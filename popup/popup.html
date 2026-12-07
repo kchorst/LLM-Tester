@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>LLM Tester</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#f4f7f6;--card:#fff;--text:#222;--muted:#666;--border:#ddd;--ok:#28a745;--bad:#dc3545;--think:#e0a800;--info:#64748b}
+    @media(prefers-color-scheme:dark){:root{--bg:#1a1a1a;--card:#2d2d2d;--text:#eee;--muted:#aaa;--border:#444}}
+    *{box-sizing:border-box}
+    body{margin:0;padding:14px;width:350px;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;font-size:14px}
+    .card{background:var(--card);border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.15);padding:14px;display:flex;flex-direction:column;gap:10px}
+    .badge{text-align:center;padding:10px;border-radius:6px;font-weight:700;color:#fff;background:#888}
+    .badge.ready{background:var(--ok)}.badge.bad{background:var(--bad)}.badge.thinking{background:var(--think);color:#111}.badge.info{background:var(--info)}
+    .muted{font-size:11px;color:var(--muted);line-height:1.35}.quiet{font-size:11px;color:var(--muted);text-align:center;margin-top:-4px}
+    .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-top:1px solid var(--border);padding-top:8px}.row strong{text-align:right;word-break:break-word}
+    .hidden{display:none!important}
+    button{border:0;border-radius:6px;background:var(--ok);color:#fff;font-weight:700;padding:9px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+    button.small{background:var(--info);padding:6px 8px;font-size:12px}.toolbar{display:flex;gap:6px}.toolbar button{flex:1}
+    textarea,input{width:100%;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text);font-family:inherit;padding:9px}
+    textarea{min-height:82px;resize:vertical}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{border:1px solid var(--border);border-radius:6px;text-align:center;padding:8px}.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase}.metric b{font-family:Consolas,monospace;font-size:18px}
+    .output{border:1px solid var(--border);border-radius:6px;background:var(--bg);padding:9px;max-height:140px;overflow:auto;white-space:pre-wrap;font-size:13px}.diag{border:1px solid var(--border);border-radius:6px;padding:8px;font-size:11px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="status" class="badge info">Scanning common endpoints…</div>
+    <div id="subStatus" class="quiet hidden"></div>
+
+    <section id="serverBox" class="hidden">
+      <div class="row"><span>Model</span><strong id="modelName"></strong></div>
+      <div class="row"><span>Server</span><strong id="serverName"></strong></div>
+      <button id="openPrompt">Run test prompt</button>
+    </section>
+
+    <section id="noBox" class="hidden">
+      <div class="muted">No LLM found.</div>
+      <button id="refresh" class="small">Refresh</button>
+    </section>
+
+    <section id="customBox" class="hidden">
+      <input id="customEndpoint" placeholder="http://localhost:11434">
+      <button id="scanCustom" class="small">Scan custom endpoint</button>
+    </section>
+
+    <div class="toolbar">
+      <button id="customToggle" class="small">Custom endpoint</button>
+      <button id="advancedToggle" class="small">Advanced</button>
+    </div>
+
+    <section id="promptBox" class="hidden">
+      <textarea id="prompt" placeholder="Enter a prompt. Press Enter to send. Shift+Enter adds a line."></textarea>
+      <button id="send">Send</button>
+    </section>
+
+    <section id="resultBox" class="hidden">
+      <div id="output" class="output"></div>
+      <div id="metricsBox" class="metrics hidden">
+        <div class="metric"><span>TPS</span><b id="tps">—</b></div>
+        <div class="metric"><span>TTFT</span><b id="ttft">—</b></div>
+      </div>
+    </section>
+
+    <section id="advancedBox" class="hidden">
+      <div id="diag" class="diag">Diagnostics unavailable.</div>
+    </section>
+  </main>
+  <script src="../js/apiClient.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
